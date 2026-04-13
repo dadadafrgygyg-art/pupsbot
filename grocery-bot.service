@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Grocery Family Bot
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/telegram_grocery_bot
+EnvironmentFile=/opt/telegram_grocery_bot/.env
+ExecStart=/opt/telegram_grocery_bot/.venv/bin/python /opt/telegram_grocery_bot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: grocery-family-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    autoDeploy: false
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ALLOWED_USERNAMES
+        value: nugisonis,kitsunehelen
+      - key: LOW_STOCK_CHECK_HOURS
+        value: 6
+      - key: NOTIFICATION_COOLDOWN_HOURS
+        value: 12
+      - key: CURRENCY_SYMBOL
+        value: ₽
